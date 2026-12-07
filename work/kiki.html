@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFRi: a tactile and flexible reading interface · Xianyi Li</title>
+<meta name="description" content="A book-shaped multi-sensory reading board for children with dyslexia. Advised by Xianyi Li, 2025.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2316181d'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='25' fill='%23fff' text-anchor='middle'%3EXL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap detail">
+
+  <p class="back"><a href="../">← Xianyi Li</a></p>
+
+  <h1>TFRi: a tactile and flexible reading interface</h1>
+  <p class="lede">Advisor · 2025 · with Tin Tin and KiKi</p>
+
+  <figure>
+    <img src="../assets/img/work/kiki-01.jpg" alt="The reading board, letter tiles, and loose pieces">
+    <figcaption>The board, its letter tiles, and the loose pieces that come with each level.</figcaption>
+  </figure>
+
+  <p>Children with dyslexia describe words that dissolve before a sentence forms. TFRi treats that as a memory problem before it is a motivation problem, and follows the multi-sensory principle behind Orton-Gillingham: train sight, sound, and touch together, rather than one after another.</p>
+
+  <h2>Design concept</h2>
+
+  <p>Each letter is a physical tile cut from a different flexible material, held by magnetic strip, so a letter has a texture as well as a shape. The board reads and responds through an LED layer, a capacitive touch surface, small vibration modules, servo-driven rods under the reading surface, and a voice module. A level structure lets the same child move between recognition, systematic letter learning, and targeted practice without changing the object in front of them.</p>
+
+  <figure>
+    <img src="../assets/img/work/kiki-02.jpg" alt="Design concept board: multi-sensory assisted training and the three levels">
+    <figcaption>The concept, and the three levels: main board, alphabet board, and the playful modules.</figcaption>
+  </figure>
+
+  <h2>Circuit and code</h2>
+
+  <p>The electronics sit under the reading surface. An LED strip reports letter state and progress; capacitive pads under each cell detect which tile is placed; servos raise and lower the tactile rods; a vibration motor and an MP3 module carry the haptic and audio channels; Bluetooth links the board to a phone for level selection and progress logs.</p>
+
+  <figure>
+    <img src="../assets/img/work/kiki-03.jpg" alt="Coding board: firmware and the wiring for the LED, sensors and servos">
+    <figcaption>Firmware and wiring: the LED ring, button and sensor paths on the left half of the board.</figcaption>
+  </figure>
+
+  <p>The firmware is written for an Arduino-compatible board. It runs two modes, a learning mode and a test mode, and coordinates the LED, touch, vibration, and servo channels through a small state machine per letter.</p>
+
+  <figure>
+    <img src="../assets/img/work/kiki-04.jpg" alt="Coding board: Bluetooth, MP3 and servo wiring">
+    <figcaption>The other half: Bluetooth, the MP3 module, and the servo channels for the letter cells.</figcaption>
+  </figure>
+
+  <h2>Build</h2>
+
+  <p>Most of the project sat in fabrication: felt, thread, inflatable panels, magnetic strip, and a case that had to stay thin enough to read as a book while holding the electronics. The process photos below are the students' own record of that work.</p>
+
+  <figure>
+    <img src="../assets/img/work/kiki-05.jpg" alt="Production process: materials, assembly and testing">
+    <figcaption>Production: material trials, assembly, and testing the tactile feedback.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../assets/img/work/kiki-06.jpg" alt="Product display: the board in use with letter tiles">
+    <figcaption>Product display.</figcaption>
+  </figure>
+
+  <p>I advised the project through concept definition, the research framing, the circuit review, and the final critique. The students built it: the fabrication, the firmware, and the interaction design.</p>
+
+  <p class="back"><a href="../">← Back</a></p>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Arduino learning environment · Xianyi Li</title>
+<meta name="description" content="A prototype that keeps the circuit, the code, the parts, and the assembly steps in one view so a beginner can see how a change in one becomes a change in the others.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2316181d'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='25' fill='%23fff' text-anchor='middle'%3EXL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap detail">
+
+  <p class="back"><a href="../">← Xianyi Li</a></p>
+
+  <h1>An Arduino learning environment</h1>
+  <p class="lede">Personal project · 2026 · prototype</p>
+
+  <p>Learning physical computing means holding four things at once: the circuit on the breadboard, the code running on the board, the parts in your hand, and the steps that got you there. Any one of them is easy. The difficulty is that a beginner cannot tell which of the four a problem belongs to, and a tutorial that presents them as four separate lists does not help.</p>
+
+  <p>The prototype keeps them in one place, and keeps them in sync. It runs in three screens: state what you want, look at the plan and the parts, then work through the circuit, the steps, and the code together.</p>
+
+  <h2>Screen 1: say what you want</h2>
+
+  <p>A sentence goes in, in plain language. The agent reads it, works out what the project needs, and answers with a proposal rather than a result: an approach, the plan that follows from it, and the parameters it would use. The user reviews that proposal, changes what they disagree with, and only then moves on to the parts.</p>
+
+  <figure>
+    <img src="../assets/img/work/ard-01.png" alt="Screen 1: a request in Chinese and the agent's proposed plan">
+    <figcaption>The reply is a proposal: an approach, a plan, and the parameters, before anything is built.</figcaption>
+  </figure>
+
+  <h2>Screen 2: the plan and the parts</h2>
+
+  <p>The second screen turns the plan into objects: a board, an LED, a resistor, a breadboard, each with a photograph and a written role. Hovering a part swaps a fixed detail panel rather than opening a floating card, which keeps the layout still while a beginner reads.</p>
+
+  <figure>
+    <img src="../assets/img/work/ard-02.png" alt="Screen 2: plan and part cards with a detail panel">
+    <figcaption>Parts, what each one is for, and the plan that connects them.</figcaption>
+  </figure>
+
+  <h2>Screen 3: one table, three projections</h2>
+
+  <p>The third screen is the one that matters. The circuit diagram, the step list, and the code are not three datasets kept in agreement by hand; they are three projections of a single binding table. Each step owns a set of circuit element ids and a set of code lines, and the code carries its own step id, so the mapping is stored once and cannot drift.</p>
+
+  <p>Hovering any line of code lights its step and every element that step touches. Hovering a step does the same in reverse. Clicking holds the highlight, so a reader can leave the pointer where it is and look.</p>
+
+  <figure>
+    <img src="../assets/img/work/ard-03.png" alt="Screen 3: circuit, steps and code with a step active">
+    <figcaption>One step active: its circuit elements and its code lines light together, and everything else drops back.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../assets/img/work/ard-04.png" alt="Screen 3 with the button project loaded">
+    <figcaption>A second project in the same workspace: the same three columns, a different binding table.</figcaption>
+  </figure>
+
+  <h2>Scope</h2>
+
+  <p>The circuit is simulated rather than wired. The parts are drawn from measured pin coordinates, so the diagram is geometrically honest, but nothing is checked against real hardware. The optional language-model path runs against a local server so that no key sits in the browser; without it, a keyword matcher answers instead and the three-column workspace behaves identically.</p>
+
+  <p class="back"><a href="../">← Back</a></p>
+
+</main>
+</body>
+</html>

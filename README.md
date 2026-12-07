@@ -8,6 +8,6 @@ A static site with four pages. No build step, no framework, no dependencies: the
 - `/work/kiki.html` — TFRi, a tactile reading interface (advised student project)
 - `/files/` — CV and paper PDFs
 
-Deployed with GitHub Pages from the `main` branch. The `.nojekyll` file tells Pages to serve the files as they are.
+Live at <https://superbxxx.github.io>. Deployed with GitHub Pages from the `main` branch. The `.nojekyll` file tells Pages to serve the files as they are.
 
 Contact: lxyicb@outlook.com

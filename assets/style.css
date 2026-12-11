@@ -170,3 +170,8 @@ a.thumb{display:block}
 }
 .detail figure.cert img{max-width:520px;margin:0 auto}
 .detail figure.cert figcaption{text-align:center}
+.detail h3{
+  font-family:var(--serif); font-size:.92rem; font-weight:600;
+  margin:2.3rem 0 .7rem; letter-spacing:.01em; color:var(--fg);
+}
+.detail h2 + p, .detail h3 + p{margin-top:.2rem}

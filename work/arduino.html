@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>An Arduino learning environment · Xianyi Li</title>
-<meta name="description" content="A prototype that keeps the circuit, the code, the parts, and the assembly steps in one view so a beginner can see how a change in one becomes a change in the others.">
+<meta name="description" content="A prototype for teaching Arduino to design students: an agent reads a request, proposes a plan, and presents circuit, steps and code as three projections of one table.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="An Arduino learning environment">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2316181d'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='25' fill='%23fff' text-anchor='middle'%3EXL%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -16,43 +18,78 @@
   <h1>An Arduino learning environment</h1>
   <p class="lede">Personal project · 2026 · prototype</p>
 
-  <p>Learning physical computing means holding four things at once: the circuit on the breadboard, the code running on the board, the parts in your hand, and the steps that got you there. Any one of them is easy. The difficulty is that a beginner cannot tell which of the four a problem belongs to, and a tutorial that presents them as four separate lists does not help.</p>
+  <h2>The Problem</h2>
 
-  <p>The prototype keeps them in one place, and keeps them in sync. It runs in three screens: state what you want, look at the plan and the parts, then work through the circuit, the steps, and the code together.</p>
+  <p>I was formerly an interaction design tutor, and my main responsibility was to teach design and art students who had never been exposed to programming the technical skills necessary for building physical interactive works. Among these, Arduino is one of the tools we used most often. Arduino is an open-source microcontroller board, it can read sensor signals and drive actuators through code. The use of sensors and actuators can realise many physical interaction effects, including light that changes with sound, actions triggered by a button, and installations that respond to their environment.</p>
 
-  <h2>Screen 1: say what you want</h2>
+  <p>To help students with no foundation understand Arduino and code, I reviewed many tutorials. Almost all tutorials begin with a wiring diagram, then pair it with code and a brief explanation. But there are some obvious problems, because these tutorials are all static. First, tutorials generally contain only a few classic projects, such as making an LED blink or controlling a light with a button; second, because tutorials are often presented as PDFs or web content, readers cannot interact with them, and they cannot stop at a particular step to see its corresponding wiring.</p>
 
-  <p>A sentence goes in, in plain language. The agent reads it, works out what the project needs, and answers with a proposal rather than a result: an approach, the plan that follows from it, and the parameters it would use. The user reviews that proposal, changes what they disagree with, and only then moves on to the parts.</p>
+  <p>At the same time, in teaching practice and observation, I found that most students use AI LLM tools such as ChatGPT, but ChatGPT’s streaming output mixes all important information into one large block of text, which appears chaotic and unfocused to students who lack a foundation. And the output of AI LLM tools is mainly text, but it lacks clear illustrations for specific components. So this makes them find the AI LLM tools’ answers difficult to understand. They often become overly dependent, simply copying and pasting the answers and code given by AI LLM tools, which is not conducive to their learning.</p>
 
-  <figure>
-    <img src="../assets/img/work/ard-01.png" alt="Screen 1: a request in Chinese and the agent's proposed plan">
-    <figcaption>The reply is a proposal: an approach, a plan, and the parameters, before anything is built.</figcaption>
-  </figure>
+  <p>Based on these problems, I designed a simple Arduino learning prototype for teaching. It allows users to interact with an AI Agent, and the AI Agent determines the user’s needs and gives a specific Arduino plan, output in a structured form to avoid the problem of unclear focus. At the same time, it is connected to the Fritzing component library, and can provide illustrations and introductions together with the specific execution steps and required components, helping beginners understand components. Most importantly, it provides an interface that can simultaneously display wiring, steps and code, and the related parts are also clearly indicated with highlighting. This can help students understand Arduino and physical interaction with structured thinking, thinking about circuit wiring, components and code as a whole, and support effective learning.</p>
 
-  <h2>Screen 2: the plan and the parts</h2>
+  <h2>Design</h2>
 
-  <p>The second screen turns the plan into objects: a board, an LED, a resistor, a breadboard, each with a photograph and a written role. Hovering a part swaps a fixed detail panel rather than opening a floating card, which keeps the layout still while a beginner reads.</p>
+  <h3>Screen 1</h3>
 
-  <figure>
-    <img src="../assets/img/work/ard-02.png" alt="Screen 2: plan and part cards with a detail panel">
-    <figcaption>Parts, what each one is for, and the plan that connects them.</figcaption>
-  </figure>
-
-  <h2>Screen 3: one table, three projections</h2>
-
-  <p>The third screen is the one that matters. The circuit diagram, the step list, and the code are not three datasets kept in agreement by hand; they are three projections of a single binding table. Each step owns a set of circuit element ids and a set of code lines, and the code carries its own step id, so the mapping is stored once and cannot drift.</p>
-
-  <p>Hovering any line of code lights its step and every element that step touches. Hovering a step does the same in reverse. Clicking holds the highlight, so a reader can leave the pointer where it is and look.</p>
+  <p>The first interface of this project is similar to other AI chatbot applications. The user types a sentence in plain language, the system identifies the requirement and outputs a structured plan rather than a single stream of mixed text. The plan is presented as a structured card: the implementation approach (action, input, output, number of parts and steps), the adjustable parameters, and a caveat are grouped in one place. The user can review it, switch to another plan or change the parameter, and then confirm to proceed to the next step.</p>
 
   <figure>
-    <img src="../assets/img/work/ard-03.png" alt="Screen 3: circuit, steps and code with a step active">
-    <figcaption>One step active: its circuit elements and its code lines light together, and everything else drops back.</figcaption>
+    <img src="../assets/img/work/proto-1.png" alt="Screen 1: Interaction with AI">
+    <figcaption>Figure 1. Screen 1: Interaction with AI</figcaption>
   </figure>
 
   <figure>
-    <img src="../assets/img/work/ard-04.png" alt="Screen 3 with the light-dependent-resistor project loaded">
-    <figcaption>A second project in the same workspace: the same three columns, a different binding table.</figcaption>
+    <img src="../assets/img/work/proto-2.png" alt="Plan card">
+    <figcaption>Figure 2. Plan card</figcaption>
   </figure>
+
+  <h3>Screen 2:</h3>
+
+  <p>After the user agrees to a plan, the second interface presents that plan together with the components it requires. The part library is built from the Fritzing component set, so each required component is shown with its illustration, name and specification, and selecting one reveals what it does in this particular build and a brief explanation of the component. For students who have not worked with Arduino before, this helps them build an understanding of the components and quickly see what they need to prepare.</p>
+
+  <figure>
+    <img src="../assets/img/work/proto-3.png" alt="Screen 2: plan and parts">
+    <figcaption>Figure 3. Screen 2: plan and parts</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../assets/img/work/proto-4.png" alt="Part cards">
+    <figcaption>Figure 4. Part cards</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../assets/img/work/proto-5.png" alt="Part detail panel">
+    <figcaption>Figure 5. Part detail panel</figcaption>
+  </figure>
+
+  <h3>Screen 3</h3>
+
+  <p>The third interface presents the process of building an Arduino physical interaction through three interrelated parts. At the top is the circuit wiring diagram, where wires are colour-coded so that students can follow it to wire the physical circuit. Among the wires, orange for power, dark grey for ground, blue for signals. In the lower left is the step-by-step description, which tells students exactly what to do at each step and leads them from the first step onwards. In the lower right is a read-only code panel styled like the Arduino IDE. At the same time, hovering over a step or a line of code highlights the related parts, clicking locks the selection, and the arrow keys move through the steps one at a time. This enables students to understand that an Arduino project is a whole, and that a given line of code controls a specific sensor or actuator. In addition, a floating button in the lower right opens an AI Agent drawer, so that students can interact with the AI Agent and asked their questions.</p>
+
+  <figure>
+    <img src="../assets/img/work/proto-6.png" alt="Screen 3: circuit, steps and code">
+    <figcaption>Figure 6. Screen 3: circuit, steps and code</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../assets/img/work/proto-7.png" alt="Circuit pane">
+    <figcaption>Figure 7. Circuit pane</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../assets/img/work/proto-8.png" alt="Step 6 selected">
+    <figcaption>Figure 8. Step 6 selected</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../assets/img/work/proto-9.png" alt="AI Assistant">
+    <figcaption>Figure 9. AI Assistant</figcaption>
+  </figure>
+
+  <h2>Technology</h2>
+
+  <p>In this project I used HTML, CSS and JavaScript. The data are loaded directly as JavaScript modules, and the circuit SVGs are generated by a Python script from the real pin coordinates of each component. A small local Node.js server hosts the static files and proxies the AI model API. The component assets come from the open-source Fritzing parts library.</p>
 
   <p class="back"><a href="../">← Back</a></p>
 

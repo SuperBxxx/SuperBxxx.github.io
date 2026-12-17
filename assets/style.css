@@ -63,8 +63,15 @@ h1{
 .tagline{
   font-size:1rem; line-height:1.55; margin:0 0 1.5rem; text-wrap:pretty;
 }
-.contact{list-style:none; margin:0; padding:0; display:grid; gap:.42rem; font-size:.9rem}
-.contact li{line-height:1.4}
+.profile-links,.pub-heading{display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem}
+.profile-links{font-size:.92rem; font-weight:600}
+.profile-links .scholar{
+  display:inline-flex; align-items:center; gap:.4rem; padding:.5rem .85rem;
+  background:var(--accent); color:var(--bg); border-radius:6px;
+}
+.email{font-size:.9rem; margin:.5rem 0 1rem}
+.pub-heading{justify-content:space-between}
+.pub-heading a{font:600 .88rem/1.5 var(--sans)}
 
 /* ---------- bio ---------- */
 .bio{font-size:.98rem; max-width:64ch; text-wrap:pretty}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>住凯 AI 营销视频创作 Agent · 李贤一</title><link href="style.css" rel="stylesheet"/><link href="folio.css" rel="stylesheet"/><link href="video.css" rel="stylesheet"/></head><body class="caseVideo"><nav><strong><a href="../"><img alt="" src="portrait.jpg"/>Xianyi Li</a></strong><div><a href="../#projects">项目</a><a href="../#research">研究</a><a href="../#about">关于我</a><a href="resume.pdf">简历 ↗</a><a href="../" onclick="try{localStorage.setItem('portfolio-language','en')}catch{}">EN</a></div></nav>
+<main><header class="head"><span class="projectKind">商业项目</span><h1>住凯 AI 营销视频创作 Agent</h1><p>我为营销团队设计了一套人和 AI Agent 共同制作视频的流程。创作者用自然语言说明目标，Agent 起草脚本、拆解分镜，在无限画布上搭建节点并连接素材。团队可以直接修改任一镜头，确认方案后再由 Agent 生成片段、合成配音与字幕。</p><a class="editLink" href="editing.html">配音与自动剪辑 →</a><figure class="walk"><div class="mat"><div class="screen"><video aria-label="品牌短片创作演示，角色锚定、片段预览、提示词修改和生成权限" controls="" playsinline="" poster="cast.png" preload="metadata" src="canvas-tour.mp4"></video></div></div></figure></header><div class="caseLayout"><div aria-label="本页目录" class="toc"><a href="#research">行业与用户调研</a><a href="#s0">需求与分工</a><a href="#s2">核心功能</a><a href="#library">配方库</a><a href="#agent">AI Agent 协作</a><a href="#api">模型调用</a><a href="#edit">自动剪辑与合成</a><a href="#s4">动效预览</a><a href="#s5">验证与交付</a></div><div class="sections"><section class="chapter" id="research"><h2>行业与用户调研</h2>
+<h3>短剧热潮下的营销视频需求</h3><p>截至 2026 年 6 月，<a href="https://www.news.cn/ent/20260715/ab80d55e0d2a4e818b2ef7240be41b76/c.html">国内微短剧用户达 7.18 亿</a>。在热门剧集之外，品牌也在持续为 AI 生成的营销素材投入预算。<a href="https://ir.kuaishou.com/zh-hans/news-releases/news-release-details/kuaishoukejifabu2026niandierjidujizhongqiweijingshenhecaiwuyeji">快手披露</a>，2026 年第二季度，平台 AIGC 短视频营销素材的投放消耗同比增长超过 <b>70%</b>。</p><p>营销团队需要持续制作适配不同人群、渠道和活动的视频。每个版本都重新拍摄，场地、人员和设备成本会随之增加。投放后，团队还要根据反馈反复调整口播、字幕和画面。</p>
+<h3>小团队的时间花在哪里</h3>
+<p>HeyGen 2026 年 9 月发布的调查覆盖多个行业的小企业主和独立经营者。剪辑是受访者最常提到的困难。每天发布视频的人中，能在一小时内完成一条视频的比例，比每月发布的人高 <b>23.7 个百分点</b>。</p>
+<div class="plots"><div><h3>制作视频时遇到的困难</h3><div class="metric"><span>剪辑</span><b>50.2%</b><div><i style="width:50.2%"></i></div></div><div class="metric"><span>让画面显得专业</span><b>47.1%</b><div><i style="width:47.1%"></i></div></div><div class="metric"><span>抽出制作时间</span><b>41.2%</b><div><i style="width:41.2%"></i></div></div></div><div><h3>单条制作耗时不足 1 小时的比例</h3><div class="metric"><span>每天发布视频的受访者</span><b>44.1%</b><div><i style="width:44.1%"></i></div></div><div class="metric"><span>每月发布视频的受访者</span><b>20.4%</b><div><i style="width:20.4%"></i></div></div></div></div>
+<p class="note">两图均来自 <a href="https://www.heygen.com/the-state-of-ai-avatars-2026">HeyGen 2026 年 9 月报告</a>。样本为 1,000 多名小企业主和独立经营者。分组差异仅反映相关性，不能据此推算住凯的提速幅度。</p>
+</section><section class="chapter" id="s0"><h2>需求与分工</h2>
+<p>在住凯的房产营销业务中，我关注的是一次拍摄如何支持多次投放。以样板间推广为例，团队可以共用一套实拍素材和核准过的楼盘资料，由 Agent 生成不同用途的初版，运营集中审核。</p>
+<table class="roles"><thead><tr><th scope="col">制作环节</th><th scope="col">传统团队协作</th><th scope="col">引入视频 Agent 后</th></tr></thead><tbody>
+<tr><th scope="row">策划</th><td>市场部确定推广重点，内容团队分别撰写探盘、户型讲解和活动口播稿。</td><td>Agent 按推广目标起草脚本和分镜，运营核对户型、面积和活动条件。</td></tr>
+<tr><th scope="row">拍摄</th><td>制片协调场地、摄影和出镜人员。版本变化时，团队需要重新查找素材或到场补拍。</td><td>Agent 按分镜复用楼盘实拍，补充标题和数据动效。缺少关键实景时，由团队安排补拍。</td></tr>
+<tr><th scope="row">后期</th><td>剪辑师逐版拼接镜头、对齐配音和字幕。运营改稿后，配音和剪辑人员再同步修改。</td><td>Agent 自动合成配音、画面和字幕。改稿后更新相关片段，剪辑师复核音画同步。</td></tr>
+</tbody></table>
+<h3>我的工作</h3><p>我基于 Toonflow 的节点画布设计了人和 Agent 的分工。Agent 负责从脚本到画布的重复操作，创作者保留改稿、审批与选片权。我还参与了动效接入与导出工具开发。</p></section><section class="chapter" id="s2"><h2>核心功能</h2>
+<article><h3>素材库</h3><p>团队可以按项目归类、检索和预览素材，同一份素材可用于多个版本，无需重复上传。</p><a aria-label="放大查看素材库中的房源视频、参考图和配音文件" class="screenLink" href="library.png"><img alt="素材库中的房源视频、参考图和配音文件" class="shot" loading="lazy" src="library.png"/></a></article>
+<article><h3>取流与对标视频拆解</h3><p>导入视频链接或本地文件后，系统按时间抽帧、标记可能的转场并转写口播。创作者可以沿时间轴回看原片，将确认过的镜头结构保存为配方。</p>
+<details><summary>从参考视频保存分析配方</summary><p><code>video_fetch</code> 获取源片。<code>analyze_reference</code> 也可直接接收链接或素材路径，设置分析区间和采样间隔。确认分析结果后，Agent 调用 <code>save_analysis_recipe</code> 保存手法、时间依据与复核提示。</p></details></article></section><section class="chapter" id="library"><h2>配方库</h2><p>分析配方保存镜头结构、叙事节奏和复核要点。动效卡控制文字、数字和图表的呈现方式。团队可以组合使用两类卡片，让不同版本沿用相同的创作风格。</p><div class="savedRecipe"><div><h3>豪宅探盘｜口播、航拍与暗调收尾</h3><p>这张配方将一条 <a href="https://v.douyin.com/qRmsac8Xzrg/">横屏探盘参考片 ↗</a> 拆成四段，记录了 10 种拍摄与剪辑手法、7 条证据索引。</p>
+<h4>0–11 秒 · 人物开场</h4><p>讲解者站在入口水景墙前提出疑问，暂不展示房屋全貌。在同一机位切换全身、近景和中景，让观众先听清问题。</p>
+<h4>11–55 秒 · 航拍交代区位</h4><p>口播结束后接入穿云航拍，再切到黄昏天际线和天台夜景。让观众直接看到楼盘周边的城市景观。</p>
+<h4>55–150 秒 · 细节展示</h4><p>从大堂、园林转入室内，以石材拼花、门厅和空中花园特写呈现设计细节。单镜通常保持 3 至 5 秒。</p>
+<h4>150–198 秒 · 回到生活场景</h4><p>从明亮的落地窗城景转入低照度室内，最后回到厨房岛台，由讲解者收尾。</p>
+<h4>复用到竖屏投放</h4><p>Agent 沿用段落顺序，按新房源资料重写口播并匹配实拍。原片为 16:9，转成 9:16 时需逐镜核对人物头部和建筑线条，必要时重新取景。</p></div>
+<a aria-label="放大查看豪宅探盘配方卡" class="screenLink" href="analysis-card.png"><img alt="豪宅探盘配方卡，口播钩子、航拍与暗调收尾" class="shot" loading="lazy" src="analysis-card.png"/></a></div>
+<h3>一套楼盘素材，三种制作方案</h3>
+<div aria-label="切换配方示例" class="picker" role="group"><button aria-pressed="true">样板间探盘</button><button aria-pressed="false">户型讲解</button><button aria-pressed="false">活动推广</button></div>
+<div aria-live="polite" class="recipeExample"></div>
+<h3>从检索到合成</h3><p>Agent 根据制作目标检索配方，将本次素材分配到各个镜头，并列出缺失项。创作者确认后，系统按口播时间渲染动效，叠加到视频时间线上。</p>
+<div class="duo"><a aria-label="放大查看按文字检索标题与关键词动效" class="screenLink" href="productCards.png"><img alt="按文字检索标题与关键词动效" class="shot" loading="lazy" src="productCards.png"/></a><a aria-label="放大查看按数字检索读数和柱状图动效" class="screenLink" href="digitsUI.png"><img alt="按数字检索读数和柱状图动效" class="shot" loading="lazy" src="digitsUI.png"/></a></div>
+<details><summary>配方与渲染接口</summary><p>前端通过 <code>GET /api/analysisRecipes/list</code> 读取已保存的分析卡，通过 <code>GET /api/cardLibrary</code> 读取内置卡片。输入关键词后，前端筛选匹配项。</p><p>Agent 通过 <code>list_analysis_recipes</code> 按标识取回完整配方。使用 <code>useCard</code> 准备卡片，再通过 <code>renderCard</code> 渲染。界面预览使用 <code>GET /api/cardPreview?slug=digitRoll&amp;width=270&amp;height=480</code>。</p></details></section><section class="chapter" id="agent"><h2>AI Agent 协作与无限画布</h2><p>以一条 30 秒食品广告为例。创作者给出产品卖点、人物设定和投放要求，Agent 把策划方案落实到画布上。这个项目用 12 个节点、14 条连线组织剧本、角色、商品和视频片段。</p>
+<dl><dt>写脚本</dt><dd>Agent 根据受众与片长安排开场、产品展示和收尾，起草对白与旁白。创作者修改卖点表述，确认台词。</dd><dt>拆分镜</dt><dd>Agent 把定稿拆成镜头，标出时长、景别、动作和运镜。例如前 7 秒用三个镜头交代人物冲突，产品特写单独成段。</dd><dt>搭画布</dt><dd>Agent 创建并命名节点，从素材库选取参考图，连接到对应的视频生成节点，填入每段提示词。缺少素材时，先向创作者确认补充方案。</dd><dt>改方案</dt><dd>创作者可以直接编辑节点，也可以要求 Agent 只调整指定镜头。确认生成范围后，Agent 调用模型，再将选定片段编排到时间线上。</dd></dl>
+<a aria-label="放大查看食品广告画布中的角色参考板与视频节点" class="screenLink" href="cast.png"><img alt="食品广告画布中的角色参考板与视频节点" class="shot" loading="lazy" src="cast.png"/></a><h3>角色锚定</h3><p>为女儿、父亲和母亲分别建立角色参考板。每张板包含正面、侧面和半身近景。同一角色跨镜出场时，复用相同的参考板，核对发型、服装和人物特征。</p><a aria-label="放大查看角色参考板及人物设定" class="screenLink" href="actor.png"><img alt="角色参考板及人物设定" class="shot" loading="lazy" src="actor.png"/></a>
+<h3>逐镜修改提示词</h3><p>选中开场 7 秒的生成节点，核对上游三张角色参考图，再把运镜改为“从客厅全景缓慢推近”。其他片段沿用原来的提示词和素材。</p><a aria-label="放大查看开场镜头的提示词与参考图顺序" class="screenLink" href="change.png"><img alt="开场镜头的提示词与参考图顺序" class="shot" loading="lazy" src="change.png"/></a>
+<h3>方案审批与生成权限</h3><p>创作者先审阅分镜、参考图和提示词，再确认模型、画幅、时长及生成次数。Agent 获得授权后执行约定的任务。团队还可以分别控制图片、视频和音频的生成权限。</p><div class="duo"><a aria-label="放大查看要求 Agent 先提交开场修改方案" class="screenLink" href="ask.png"><img alt="要求 Agent 先提交开场修改方案" class="shot" loading="lazy" src="ask.png"/></a><a aria-label="放大查看单独关闭视频生成权限" class="screenLink" href="pause.png"><img alt="单独关闭视频生成权限" class="shot" loading="lazy" src="pause.png"/></a></div>
+<h3>参考图绑定与场景复用</h3><p>为每张参考图指定用途，例如约束主体外观、画面构图或字幕样式。不同镜头可以共用同一张参考图，也可以单独更换。</p>
+<a aria-label="放大查看在制作需求中分别指定动线图和字幕版式的用途" class="screenLink" href="refAttach.png"><img alt="在制作需求中分别指定动线图和字幕版式的用途" class="shot" loading="lazy" src="refAttach.png"/></a>
+</section><section class="chapter" id="api"><h2>模型调用</h2><p>文本、视频和语音任务可分别配置模型。Agent 按任务调用对应的供应商接口，已有素材可直接进入剪辑。</p><a aria-label="放大查看添加 APIMart 媒体供应商与选择模型" class="screenLink" href="providerOpen.png"><img alt="添加 APIMart 媒体供应商与选择模型" class="shot" loading="lazy" src="providerOpen.png"/></a>
+<details><summary>视频生成 API 请求示例</summary><p>APIMart 适配器将获准使用的参考图上传审核，再把返回的素材地址和对应角色写入 Seedance 多参考请求。</p>
+<pre>POST /v1/videos/generations
+Authorization: Bearer &lt;API_KEY&gt;
+Content-Type: application/json
+
+{
+  "model": "seedance-2.0",
+  "prompt": "沿用参考图的蓝白配色，生成抽象线条片头，中央留出标题位置",
+  "size": "9:16",
+  "duration": 5,
+  "image_with_roles": [
+    {"role": "reference_image", "url": "&lt;已审核的版式图地址&gt;"}
+  ]
+}</pre>
+<p>适配器读取 <code>data[0].task_id</code>，通过 <code>GET /v1/tasks/{taskId}</code> 查询进度，任务成功后取得视频地址。创作者确认采用的片段再进入合成。</p></details></section><section class="chapter" id="edit"><h2>自动剪辑与合成</h2><a class="read" href="editing.html">查看配音与自动剪辑流程 →</a><dl><dt>镜头编排</dt><dd>按已确认的分镜表裁切、拼接镜头。更换开场时保留后续已采用的片段。</dd><dt>配音与字幕</dt><dd>按语音时间对齐脚本，标记匹配度低的句子，供剪辑师回听数字与专有名词。</dd><dt>动效合成</dt><dd>将关键词、数字或图表对齐到对应台词，叠加图层并混合音轨。若口播长度改变，重新检查动效起止时间。</dd><dt>成片质检</dt><dd>检查帧率、音画时长差和异常静止段。剪辑师回看标记位置，确认后导出成片和字幕。</dd></dl></section><section class="chapter" id="s4"><h2>动效预览</h2><div class="demo">
+<div id="monitor"><iframe sandbox="allow-scripts" title="住凯视频动效预览"></iframe></div>
+<div class="tabs"><button>标题强调</button><button>逐字入场</button><button>数字滚动</button></div>
+<div class="control"><label for="words">文案</label><input id="words" maxlength="9" placeholder="最多 9 个字"/><button id="play">播放</button></div>
+<div class="control"><input aria-label="时间轴" id="seek" min="0" type="range"/><output></output></div></div></section><section class="chapter" id="s5"><h2>验证与交付</h2><p>支持导出成片、可编辑字幕、镜头清单和剪映草稿，方便剪辑师在剪映中继续调整时间线。</p><details><summary>字幕复核测试</summary><p>用模拟时间戳测试原稿“客厅面宽4米2。”，识别文本写作“客厅面宽4米2”或“客厅面宽四米二”时，匹配覆盖率均为 0.714，低于 0.90 的复核线。两种写法都需要回听。这组测试只用于检查复核规则。</p></details></section></div></div><section class="refs"><a href="https://github.com/SuperBxxx/zk_AI_video">项目代码 ↗</a><a href="LICENSE.txt">开源许可 ↗</a></section><div class="row" style="padding-bottom:40px"><a href="../">← 作品目录</a><a href="workbench.html">下一项 · Agent 工作台 →</a></div></main><footer><strong>李贤一 · 康奈尔大学信息科学硕士</strong><div><a href="mailto:lxyicb@outlook.com">lxyicb@outlook.com</a><a href="https://superbxxx.github.io/#publications">更多研究 ↗</a></div><a class="top" href="#">回到顶部 ↑</a></footer><script src="cards.js"></script><script>
+const $=s=>document.querySelector(s), frame=$('iframe'), seek=$('#seek'), words=$('#words'), play=$('#play'), tabs=[...document.querySelectorAll('.tabs button')];
+const values=['从玄关到客厅','客厅连接阳台','128'];
+let index=0,timer;
+function render(){frame.contentWindow.postMessage({zk:true,f:+seek.value,txt:words.value||' '},'*');$('output').textContent=(seek.value/25).toFixed(2)+' s'}
+function stop(){clearInterval(timer);play.textContent='播放'}
+function run(){stop();if(+seek.value>=+seek.max)seek.value=0;play.textContent='暂停';render();timer=setInterval(()=>{seek.value=+seek.value+1;render();if(+seek.value>=+seek.max)stop()},40)}
+function select(i){stop();index=i;tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));words.value=values[i];words.maxLength=i===2?5:9;words.placeholder=i===2?'最多 5 位数字':'最多 9 个字';words.inputMode=i===2?'numeric':'text';$('label').textContent=i===2?'面积':'文案';$('#monitor').style.background=i===2?'#e2c689':'';seek.max=[53,72,115][i];seek.value=seek.max;frame.onload=()=>{if(i===index)render()};frame.srcdoc=cardPages[i]}
+tabs.forEach((b,i)=>b.onclick=()=>{select(i);frame.onload=()=>{seek.value=0;run()}});words.oninput=()=>{stop();if(index===2)words.value=words.value.replace(/[^0-9]/g,'');values[index]=words.value;seek.value=seek.max;render()};seek.oninput=()=>{stop();render()};play.onclick=()=>play.textContent==='暂停'?stop():run();select(0);
+</script><script>document.querySelectorAll('video').forEach(v=>v.onplay=()=>document.querySelectorAll('video').forEach(other=>{if(v!==other)other.pause()}));const items=[...document.querySelectorAll('.toc a')];if(items.length){const onScroll=()=>{let idx=0;items.forEach((a,i)=>{if(document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.35)idx=i});items.forEach((a,i)=>a.classList.toggle('here',idx===i))};addEventListener('scroll',onScroll,{passive:true});onScroll()}</script><script src="folio.js"></script><script src="features.js"></script></body></html>

@@ -1,0 +1,78 @@
+.caseVideo .head{padding:32px 0}
+.head .walk{margin-top:24px}
+.head .mat{padding:3% 16%}
+.walk figcaption{text-align:center}
+.toc a:before{display:none}
+.plots{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin:28px 0}
+.plots h3{margin:0 0 18px}
+.metric{display:grid;grid-template-columns:1fr auto;gap:7px;margin-top:14px;font-size:14px}
+.metric div{grid-column:1/-1;height:9px;border-radius:5px;background:#e9ebef}
+.metric i{display:block;height:100%;border-radius:5px;background:#304ff2}
+.plots>div+div i{background:#16796a}
+.chapter .note{font-size:13px;color:#646a76;margin-bottom:22px}
+dl{display:grid;grid-template-columns:105px 1fr;margin:24px 0 0}
+dt,dd{padding:14px 0;border-top:1px solid #ddd;margin:0}
+dt{font-weight:700}
+article+article{margin-top:36px}
+.chapter article h3{font-size:20px;margin:0 0 8px}
+article img{margin-top:17px}
+.flow{display:flex;align-items:center;justify-content:center;margin-top:20px;padding:28px 12px;background:#eff1f6;border-radius:12px;font-size:14px}
+.flow span,.flow strong{display:block;padding:8px 12px;text-align:center;background:white;border-radius:6px}
+.flow strong{background:#304ff2;color:white;margin:6px 0}
+.flow div{position:relative;margin:0 7%}
+.flow div:before,.flow div:after{position:absolute;top:50%;transform:translateY(-50%);content:"→";font-size:22px}
+.flow div:before{right:106%}.flow div:after{left:106%}
+.sections .demo{margin:0;background:#eceef4}
+.demo .tabs button:not([aria-pressed=true]){background:#fff;color:#242631}
+#play{background:var(--ink)}
+#seek{accent-color:var(--blue)}
+#words{min-width:0;flex:1}
+@media(max-width:740px){
+.plots{grid-template-columns:1fr;gap:24px}
+.head .mat{padding:4%}
+dl{grid-template-columns:80px 1fr;font-size:15px}
+.flow{font-size:12px;padding:20px 5px}
+.flow span,.flow strong{padding:7px 4px}
+.flow div{margin:0 20px}
+.flow div:before{right:100%}.flow div:after{left:100%}
+.flow div:before,.flow div:after{font-size:16px}
+}
+#research p b{white-space:nowrap}
+.plots h3{font-size:16px;line-height:1.55}.plots>div{min-width:0}.metric{align-items:baseline}.chapter .note{line-height:1.85}
+.roles{margin:26px 0;table-layout:fixed}
+.roles th,.roles td{background:none;vertical-align:top;padding:16px 12px;line-height:1.8}
+.roles th:first-child{width:15%;padding-left:0}
+.roles tr>:last-child{background:#eff2ff}
+.roles thead tr>:last-child{color:var(--blue)}
+@media(max-width:650px){
+.roles,.roles tbody,.roles tr,.roles td,.roles th{display:block;width:100%}
+.roles thead{display:none}
+.roles th:first-child{width:100%;border:0;font-size:17px;padding-bottom:0}
+.roles td{border:0;font-size:15px;padding:12px}
+.roles td:before{display:block;font-weight:700;content:"传统团队协作"}
+.roles td:last-child:before{content:"引入视频 Agent 后";color:var(--blue)}
+}
+.screenLink{display:block;margin:20px 0;cursor:zoom-in}
+.screenLink img{margin:0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.picker{display:flex;gap:5px;margin:20px 0 0}
+.picker button{background:#eceef3;color:#243248;min-height:44px}
+.picker button[aria-pressed=true]{background:#304ff2;color:white}
+.recipeExample dl{margin:10px 0 24px}
+
+
+
+code,pre{overflow-wrap:anywhere;font:14px/1.7 Consolas,monospace}
+pre{white-space:pre-wrap;color:white;background:#182540;padding:20px;border-radius:8px}
+.zoomImage{padding:0;border:0;background:none;max-width:96vw;max-height:96vh}
+.zoomImage::backdrop{background:#111523db}
+.zoomImage img{max-width:96vw;max-height:91vh;display:block}
+.zoomImage button{position:absolute;right:8px;top:8px;border-radius:50%;background:#16191e;color:white;font-size:20px;width:36px;height:36px;padding:0}
+@media(max-width:650px){.duo{grid-template-columns:1fr;gap:0}.duo a{margin:8px 0}.picker button{font-size:13px}}
+@media(max-height:560px){.caseLayout .toc{position:static}}
+
+.savedRecipe{display:grid;grid-template-columns:1.25fr 1fr;align-items:start;gap:28px;margin:30px 0 40px}
+.savedRecipe h3,.savedRecipe .screenLink{margin:0 0 12px}
+.savedRecipe h4{margin:18px 0 4px}
+.chapter .savedRecipe p{font-size:15px;line-height:1.8}
+@media(max-width:700px){.savedRecipe{grid-template-columns:1fr;gap:18px}.savedRecipe .screenLink{max-width:400px;margin:auto}}

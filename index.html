@@ -44,6 +44,11 @@ addEventListener('hashchange',()=>{if(location.hash && preferredLanguage()!==lan
 </script>
 <style>html[lang="zh-CN"] body>main.wrap{display:none}</style>
 <style>
+html[lang="en"] .main > .bio{max-width:none}
+@media(min-width:601px){
+  html[lang="en"] .pubs li{align-items:first baseline}
+  html[lang="en"] .pubs .yr{padding-top:0}
+}
 #work .works{gap:2.3rem 1.45rem}
 #work .work{display:flex;flex-direction:column;position:relative}#work .work h3 a:after{content:"";position:absolute;inset:0}#work .work .x a{position:relative;z-index:1}#work .work:hover .thumb img{transform:scale(1.025)}
 #work .thumb{position:relative;z-index:1;overflow:hidden;border-radius:7px;background:#e9ecf2}

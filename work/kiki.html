@@ -1,71 +1,13 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TFRi: a tactile and flexible reading interface · Xianyi Li</title>
-<meta name="description" content="A book-shaped multi-sensory reading board for children with dyslexia. Advised by Xianyi Li, 2025.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2316181d'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='25' fill='%23fff' text-anchor='middle'%3EXL%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/style.css">
-</head>
-<body>
-<main class="wrap detail">
+<!DOCTYPE html>
 
-  <p class="back"><a href="../">← Xianyi Li</a></p>
-
-  <h1>TFRi: a tactile and flexible reading interface</h1>
-  <p class="lede">Advisor · 2025 · with Tin Tin and KiKi</p>
-
-  <figure>
-    <img src="../assets/img/work/kiki-01.jpg" alt="The reading board, letter tiles, and loose pieces">
-    <figcaption>The board, its letter tiles, and the loose pieces that come with each level.</figcaption>
-  </figure>
-
-  <p>Children with dyslexia describe words that dissolve before a sentence forms. TFRi treats that as a memory problem before it is a motivation problem, and follows the multi-sensory principle behind Orton-Gillingham: train sight, sound, and touch together, rather than one after another.</p>
-
-  <h2>Design concept</h2>
-
-  <p>Each letter is a physical tile cut from a different flexible material, held by magnetic strip, so a letter has a texture as well as a shape. The board reads and responds through an LED layer, a capacitive touch surface, small vibration modules, servo-driven rods under the reading surface, and a voice module. A level structure lets the same child move between recognition, systematic letter learning, and targeted practice without changing the object in front of them.</p>
-
-  <figure>
-    <img src="../assets/img/work/kiki-02.jpg" alt="Design concept board: multi-sensory assisted training and the three levels">
-    <figcaption>The concept, and the three levels: main board, alphabet board, and the playful modules.</figcaption>
-  </figure>
-
-  <h2>Circuit and code</h2>
-
-  <p>The electronics sit under the reading surface. An LED strip reports letter state and progress; capacitive pads under each cell detect which tile is placed; servos raise and lower the tactile rods; a vibration motor and an MP3 module carry the haptic and audio channels; Bluetooth links the board to a phone for level selection and progress logs.</p>
-
-  <figure>
-    <img src="../assets/img/work/kiki-03.jpg" alt="Coding board: firmware and the wiring for the LED, sensors and servos">
-    <figcaption>Firmware and wiring: the LED ring, button and sensor paths on the left half of the board.</figcaption>
-  </figure>
-
-  <p>The firmware is written for an Arduino-compatible board. It runs two modes, a learning mode and a test mode, and coordinates the LED, touch, vibration, and servo channels through a small state machine per letter.</p>
-
-  <figure>
-    <img src="../assets/img/work/kiki-04.jpg" alt="Coding board: Bluetooth, MP3 and servo wiring">
-    <figcaption>The other half: Bluetooth, the MP3 module, and the servo channels for the letter cells.</figcaption>
-  </figure>
-
-  <h2>Build</h2>
-
-  <p>Most of the project sat in fabrication: felt, thread, inflatable panels, magnetic strip, and a case that had to stay thin enough to read as a book while holding the electronics. The process photos below are the students' own record of that work.</p>
-
-  <figure>
-    <img src="../assets/img/work/kiki-05.jpg" alt="Production process: materials, assembly and testing">
-    <figcaption>Production: material trials, assembly, and testing the tactile feedback.</figcaption>
-  </figure>
-
-  <figure>
-    <img src="../assets/img/work/kiki-06.jpg" alt="Product display: the board in use with letter tiles">
-    <figcaption>Product display.</figcaption>
-  </figure>
-
-  <p>I advised the project through concept definition, the research framing, the circuit review, and the final critique. The students built it: the fabrication, the firmware, and the interaction design.</p>
-
-  <p class="back"><a href="../">← Back</a></p>
-
-</main>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>TFRI · Xianyi Li</title><link href="../zh/style.css" rel="stylesheet"/><link href="../zh/folio.css" rel="stylesheet"/><link href="english.css" rel="stylesheet"/></head><body><nav><strong><a href="../#work"><img alt="" src="../zh/portrait.jpg"/>Xianyi Li</a></strong><div><a href="../#work">Work</a><a href="../#publications">Research</a><a href="../#experience">Experience</a><a href="../files/cv.pdf">CV ↗</a><a href="../zh/tfri.html" lang="zh-CN">中文</a></div></nav>
+<main class="mentorDetail"><a class="backMentor" href="../#work">← Selected work</a><article class="mentorProject"><h1>TFRI · Tactile &amp; Flexible Reading Interface</h1><p class="mentorRole"><strong>Xianyi Li · Interaction design advisor</strong>SFK International Art Education</p><p class="byline">Student team · Ding Lu and Boang Kang</p><p class="mentorSummary">This modular book for children with dyslexia combines raised letters, touch, sound and light. Children can progress from recognising letters to practising words and passages.</p><div class="mentorText"><div><h2>Research and interaction design</h2><p>I helped the students analyse focus group interviews and translate reading difficulties into exercises. For letters that children often confuse, we explored how different textures, outlines and spoken sounds might help distinguish their shapes.</p></div><div><h2>Technical guidance and prototyping</h2><p>I helped the students break the Arduino program into inputs, decisions and feedback. We started with capacitive touch detection, then tested the LED strip, audio, vibration and servo-driven rods individually. I advised separating learning and test modes to check when cues began and ended and whether each module reset between letters.</p></div></div><a class="fullSheet" href="../zh/group13-1.jpg" rel="noopener" target="_blank"><img alt="TFRI overview" height="525" loading="lazy" src="../zh/thumb13-1.jpg" width="1400"/></a><div class="sheets"><button aria-label="Page 1, overview" aria-pressed="true" data-full="../zh/group13-1.jpg" type="button"><img alt="" loading="lazy" src="../zh/thumb13-1.jpg"/></button><button aria-label="Page 2, background" aria-pressed="false" data-full="../zh/group13-2.jpg" type="button"><img alt="" loading="lazy" src="../zh/thumb13-2.jpg"/></button><button aria-label="Page 3, user research" aria-pressed="false" data-full="../zh/group13-3.jpg" type="button"><img alt="" loading="lazy" src="../zh/thumb13-3.jpg"/></button><button aria-label="Page 4, structure" aria-pressed="false" data-full="../zh/group13-4.jpg" type="button"><img alt="" loading="lazy" src="../zh/thumb13-4.jpg"/></button><button aria-label="Page 5, circuits and code" aria-pressed="false" data-full="../zh/group13-5.jpg" type="button"><img alt="" loading="lazy" src="../zh/thumb13-5.jpg"/></button><button aria-label="Page 6, fabrication" aria-pressed="false" data-full="../zh/group13-6.jpg" type="button"><img alt="" loading="lazy" src="../zh/thumb13-6.jpg"/></button><button aria-label="Page 7, final design" aria-pressed="false" data-full="../zh/group13-7.jpg" type="button"><img alt="" loading="lazy" src="../zh/thumb13-7.jpg"/></button></div></article><div class="row"><a href="../#work">← Home</a><a href="vision.html">Visions Among Blossoms →</a></div></main><footer><strong>Xianyi Li · M.P.S. Information Science, Cornell University</strong><div><a href="mailto:lxyicb@outlook.com">lxyicb@outlook.com</a><a href="https://superbxxx.github.io/#publications">More research ↗</a></div><a class="top" href="#">Back to top ↑</a></footer><script>document.querySelectorAll('video').forEach(v=>v.onplay=()=>document.querySelectorAll('video').forEach(other=>{if(v!==other)other.pause()}));const items=[...document.querySelectorAll('.toc a')];if(items.length){const onScroll=()=>{let idx=0;items.forEach((a,i)=>{if(document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.35)idx=i});items.forEach((a,i)=>a.classList.toggle('here',idx===i))};addEventListener('scroll',onScroll,{passive:true});onScroll()}</script><script src="folio.js"></script><script>
+document.querySelectorAll('.mentorProject').forEach(project=>{
+ const link=project.querySelector('.fullSheet'), cover=link.querySelector('img'), buttons=[...project.querySelectorAll('button')];
+ buttons.forEach(button=>button.onclick=()=>{
+  buttons.forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+  link.href=button.dataset.full;cover.src=button.querySelector('img').src;
+  cover.alt=project.querySelector('h1').textContent+' '+button.getAttribute('aria-label');
+ });
+});
+</script></body></html>

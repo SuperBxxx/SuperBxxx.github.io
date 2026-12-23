@@ -1,0 +1,28 @@
+
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;overflow-wrap:break-word}
+.head h1{font-size:clamp(32px,4.6vw,60px);line-height:1.12;letter-spacing:-.045em;text-wrap:balance}
+.chapter h2,.chapter h3,.mentorText h2{letter-spacing:-.025em;line-height:1.22;text-wrap:balance}
+.chapter p,.mentorText p,.head p{line-height:1.72}
+.toc a{line-height:1.35;white-space:normal}
+.toc{max-height:85vh;overflow:auto}
+nav a{white-space:nowrap}
+td,th{overflow-wrap:anywhere}
+table{width:100%}
+.row{flex-wrap:wrap;gap:16px}
+pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+code{overflow-wrap:anywhere}
+@media(max-width:760px){
+nav{flex-wrap:wrap;height:auto;gap:8px;padding:12px 0}
+nav div{display:flex;gap:12px;flex-wrap:wrap}
+nav div a{margin:0;font-size:13px}
+.toc{max-height:none;overflow:visible;flex-wrap:wrap}
+.toc a{font-size:13px}
+.chapter h2{font-size:24px}
+.choiceMap div,.picker,.tabs{flex-wrap:wrap}
+.chapter table{font-size:13px}
+.chapter th,.chapter td{padding:9px 4px}
+.chapter .studyTable th,.chapter .studyTable td{font-size:12px}
+}
+
+nav div{display:flex;flex-wrap:wrap;align-items:center}
+@media(max-width:600px){.chapter p{font-size:16px}.chapter .steps li{min-width:0}.cutlegend{flex-wrap:wrap;gap:8px 16px}.mentorRole strong{display:block}}

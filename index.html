@@ -43,7 +43,17 @@ if(language==='zh'){
 addEventListener('hashchange',()=>{if(location.hash && preferredLanguage()!==language)location.reload()});
 </script>
 <style>html[lang="zh-CN"] body>main.wrap{display:none}</style>
-</head>
+<style>
+#work .works{gap:2.3rem 1.45rem}
+#work .work{display:flex;flex-direction:column;position:relative}#work .work h3 a:after{content:"";position:absolute;inset:0}#work .work .x a{position:relative;z-index:1}#work .work:hover .thumb img{transform:scale(1.025)}
+#work .thumb{position:relative;z-index:1;overflow:hidden;border-radius:7px;background:#e9ecf2}
+#work .thumb img{aspect-ratio:16/10;object-fit:contain;transition:transform .2s}
+#work .thumb:hover img{transform:scale(1.025)}
+#work .work h3{font-size:1.08rem}
+#work .work .x{margin-top:auto;padding-top:.45rem}
+a.studyTitle{display:block;color:inherit;text-decoration:none}
+a.studyTitle:hover{text-decoration:underline}
+</style></head>
 <body>
 <main class="wrap">
 <div class="layout">
@@ -90,107 +100,74 @@ addEventListener('hashchange',()=>{if(location.hash && preferredLanguage()!==lan
     <p class="bio">In education, I’m interested in how AI can help students understand why a solution works. When I taught Arduino workshops at UCL, students often struggled to connect the code on screen with the circuit in front of them. I built an <a href="work/arduino.html">LLM agent prototype</a> that brings code, circuit diagrams, components, and assembly instructions together so students can trace how a change in the code affects the device.</p>
 
     <section id="publications">
-      <h2 class="pub-heading">Publications <a href="https://scholar.google.com/citations?user=WShtwfUAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a></h2>
-      <ol class="pubs">
-
-        <li>
-          <div class="yr">2026</div>
-          <div class="body">
-            <div class="t">Reading the Recipient: Status, Intimacy, and Biaoqingbao Choice in Chinese Instant Messaging</div>
-            <div class="a"><strong>Xianyi Li</strong>, Zhuoyang Li, Jiannan Li, Can Liu</div>
-            <div class="v"><em>CSCW 2027</em> · in preparation</div>
-            <p class="n">Eight image-elicited interviews on how people choose stickers in WeChat, and why none of them would let an agent choose for them. A ceiling–range model of status and intimacy, with the expected cost of a misreading as its mechanism.</p>
-            <p class="x"><a href="files/2026-cscw-reading-the-recipient.pdf">PDF</a></p>
-          </div>
-        </li>
-
-        <li>
-          <div class="yr">2026</div>
-          <div class="body">
-            <div class="t">Facilitating Communication Across Languages: A Study of Real-Time Translation and Transcription in Online Interviews</div>
-            <div class="a">Xinhe Tian, <strong>Xianyi Li</strong>, Hongdi Xu, Susan R. Fussell</div>
-            <div class="v"><em>HAIC 2027</em> · in preparation</div>
-            <p class="n">The full paper from the experiment below: 80 non-native interviewees, four native interviewers, four assistance conditions.</p>
-          </div>
-        </li>
-
-        <li>
-          <div class="yr">2026</div>
-          <div class="body">
-            <div class="t">The Effects of Avatar Gender on Ratings of Reconstructed Teaching</div>
-            <div class="a">Yilu Sun, Yejoon Yoo, Hyunju Kim, <strong>Xianyi Li</strong>, Rimjhim Singh, Yuqing Wu, Wei Yang, Aleshia Taylor Hayes, Andrea Stevenson Won</div>
-            <div class="v"><em>Computers in Human Behavior Reports</em> 24, Article 101437</div>
-            <p class="n">I built the stimulus set: eight lectures retargeted onto eight avatars, 64 clips, 191 raters. Avatar gender alone changed nothing; identical motion read as more effective when the avatar matched the teacher.</p>
-            <p class="x"><a href="https://doi.org/10.1016/j.chbr.2026.101437">DOI</a></p>
-          </div>
-        </li>
-
-        <li>
-          <div class="yr">2026</div>
-          <div class="body">
-            <div class="t">Reader Practices with AI-Generated Illustrations: From Visual Scaffolds to Interpretive Anchors</div>
-            <div class="a">Xinhe Tian, <strong>Xianyi Li</strong>, Ran Feng, Lee Humphreys</div>
-            <div class="v"><em>HAI '26</em>, Article 133, 697–699</div>
-            <p class="n">Eleven readers of a Chinese online-novel platform on AI illustrations: the system's first rendering of a character becomes the reader's own picture of them.</p>
-            <p class="x"><a href="files/2026-hai-ai-generated-illustrations.pdf">PDF</a> <a href="https://doi.org/10.1145/3841580.3845693">DOI</a></p>
-          </div>
-        </li>
-
-        <li>
-          <div class="yr">2025</div>
-          <div class="body">
-            <div class="t">Exploring the Effects of Real-Time Machine Translation and Transcription on Non-Native Speakers During Online Interviews</div>
-            <div class="a">Xinhe Tian, <strong>Xianyi Li</strong>, Hongdi Xu, Susan R. Fussell</div>
-            <div class="v"><em>CSCW Companion '25</em>, 373–378</div>
-            <p class="n">Translation alone raised perceived self-efficacy, clarity, and responsiveness; running translation and transcription together scored lower than either alone.</p>
-            <p class="x"><a href="files/2025-cscw-translation-transcription.pdf">PDF</a> <a href="https://doi.org/10.1145/3715070.3749255">DOI</a></p>
-          </div>
-        </li>
-
-        <li>
-          <div class="yr">2025</div>
-          <div class="body">
-            <div class="t">Assessing Human Evaluations of Cover Letters Written or Edited by AI and Non-Native English Speakers</div>
-            <div class="a">Xinhe Tian, Harim Hahn, Madelyn Leon Carangui, Yujia Si, Junyi Chen, <strong>Xianyi Li</strong>, Susan R. Fussell</div>
-            <div class="v"><em>GROUP '25 Companion</em></div>
-            <p class="n">118 native English speakers rated four versions of one cover letter. The AI-edited version won on hireability; the version edited by a non-native speaker ranked below the unedited AI text.</p>
-            <p class="x"><a href="files/2025-group-cover-letters.pdf">PDF</a> <a href="https://doi.org/10.1145/3688828.3699644">DOI</a></p>
-          </div>
-        </li>
-
-      </ol>
-    </section>
+<h2 class="pub-heading">Publications <a href="https://scholar.google.com/citations?user=WShtwfUAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a></h2>
+<ol class="pubs">
+<li>
+<div class="yr">2026</div>
+<div class="body">
+<a class="studyTitle" href="work/stickers.html"><div class="t">Reading the Recipient: Status, Intimacy, and Biaoqingbao Choice in Chinese Instant Messaging</div></a>
+<div class="a"><strong>Xianyi Li</strong>, Zhuoyang Li, Jiannan Li, Can Liu</div>
+<div class="v"><em>CSCW 2027</em> · in preparation</div>
+<p class="n">Eight image-elicited interviews on how people choose stickers in WeChat, and why none of them would let an agent choose for them. A ceiling–range model of status and intimacy, with the expected cost of a misreading as its mechanism.</p>
+<p class="x"><a href="files/2026-cscw-reading-the-recipient.pdf">PDF</a> <a href="work/stickers.html">Read study</a></p>
+</div>
+</li>
+<li>
+<div class="yr">2026</div>
+<div class="body">
+<div class="t">Facilitating Communication Across Languages: A Study of Real-Time Translation and Transcription in Online Interviews</div>
+<div class="a">Xinhe Tian, <strong>Xianyi Li</strong>, Hongdi Xu, Susan R. Fussell</div>
+<div class="v"><em>HAIC 2027</em> · in preparation</div>
+<p class="n">The full paper from the experiment below: 80 non-native interviewees, four native interviewers, four assistance conditions.</p>
+</div>
+</li>
+<li>
+<div class="yr">2026</div>
+<div class="body">
+<a class="studyTitle" href="work/avatar.html"><div class="t">The Effects of Avatar Gender on Ratings of Reconstructed Teaching</div></a>
+<div class="a">Yilu Sun, Yejoon Yoo, Hyunju Kim, <strong>Xianyi Li</strong>, Rimjhim Singh, Yuqing Wu, Wei Yang, Aleshia Taylor Hayes, Andrea Stevenson Won</div>
+<div class="v"><em>Computers in Human Behavior Reports</em> 24, Article 101437</div>
+<p class="n">I built the stimulus set: eight lectures retargeted onto eight avatars, 64 clips, 191 raters. Avatar gender alone changed nothing; identical motion read as more effective when the avatar matched the teacher.</p>
+<p class="x"><a href="https://doi.org/10.1016/j.chbr.2026.101437">DOI</a> <a href="work/avatar.html">Read study</a></p>
+</div>
+</li>
+<li>
+<div class="yr">2026</div>
+<div class="body">
+<a class="studyTitle" href="work/reading.html"><div class="t">Reader Practices with AI-Generated Illustrations: From Visual Scaffolds to Interpretive Anchors</div></a>
+<div class="a">Xinhe Tian, <strong>Xianyi Li</strong>, Ran Feng, Lee Humphreys</div>
+<div class="v"><em>HAI '26</em>, Article 133, 697–699</div>
+<p class="n">Eleven readers of a Chinese online-novel platform on AI illustrations: the system's first rendering of a character becomes the reader's own picture of them.</p>
+<p class="x"><a href="files/2026-hai-ai-generated-illustrations.pdf">PDF</a> <a href="https://doi.org/10.1145/3841580.3845693">DOI</a> <a href="work/reading.html">Read study</a></p>
+</div>
+</li>
+<li>
+<div class="yr">2025</div>
+<div class="body">
+<a class="studyTitle" href="work/translation.html"><div class="t">Exploring the Effects of Real-Time Machine Translation and Transcription on Non-Native Speakers During Online Interviews</div></a>
+<div class="a">Xinhe Tian, <strong>Xianyi Li</strong>, Hongdi Xu, Susan R. Fussell</div>
+<div class="v"><em>CSCW Companion '25</em>, 373–378</div>
+<p class="n">Translation alone raised perceived self-efficacy, clarity, and responsiveness; running translation and transcription together scored lower than either alone.</p>
+<p class="x"><a href="files/2025-cscw-translation-transcription.pdf">PDF</a> <a href="https://doi.org/10.1145/3715070.3749255">DOI</a> <a href="work/translation.html">Read study</a></p>
+</div>
+</li>
+<li>
+<div class="yr">2025</div>
+<div class="body">
+<a class="studyTitle" href="work/letters.html"><div class="t">Assessing Human Evaluations of Cover Letters Written or Edited by AI and Non-Native English Speakers</div></a>
+<div class="a">Xinhe Tian, Harim Hahn, Madelyn Leon Carangui, Yujia Si, Junyi Chen, <strong>Xianyi Li</strong>, Susan R. Fussell</div>
+<div class="v"><em>GROUP '25 Companion</em></div>
+<p class="n">118 native English speakers rated four versions of one cover letter. The AI-edited version won on hireability; the version edited by a non-native speaker ranked below the unedited AI text.</p>
+<p class="x"><a href="files/2025-group-cover-letters.pdf">PDF</a> <a href="https://doi.org/10.1145/3688828.3699644">DOI</a> <a href="work/letters.html">Read study</a></p>
+</div>
+</li>
+</ol>
+</section>
 
     <section id="work">
-      <h2>Selected work</h2>
-      <div class="works">
-
-        <article class="work feature">
-          <a class="thumb" href="work/arduino.html"><img src="assets/img/work/ard-04.png" alt="Three-column Arduino workspace with circuit, steps and code"></a>
-          <h3><a href="work/arduino.html">An Arduino learning environment</a></h3>
-          <p class="meta">Personal project · 2026 · prototype</p>
-          <p>A beginner has to hold the circuit, the code, the parts, and the steps at once, and cannot tell which one a problem belongs to. This prototype puts all four in one view: the three columns are three projections of a single binding table, so hovering a line of code lights the step and the circuit elements it touches.</p>
-          <p class="x"><a href="work/arduino.html">Read more</a> · <a href="https://github.com/SuperBxxx/arduino-learning-env" target="_blank" rel="noopener">Source</a></p>
-        </article>
-
-        <article class="work">
-          <a class="thumb" href="work/vision.html"><img src="assets/img/work/vision-01.jpg" alt="Visions Among Blossoms installation"></a>
-          <h3><a href="work/vision.html">Visions Among Blossoms</a></h3>
-          <p class="meta">Advisor · 2025 · with Titus, Nathan, and Cytheria</p>
-          <p>A colour-based educational game for children aged 5 to 8 with cortical visual impairment, who can see colour but not the shape of objects. Handheld device, projected game environment, animations.</p>
-          <p class="x"><a href="work/vision.html">Read more</a> · <a href="work/vision.html#award">Certificate</a></p>
-        </article>
-
-        <article class="work">
-          <a class="thumb" href="work/kiki.html"><img src="assets/img/work/kiki-01.jpg" alt="TFRi reading board"></a>
-          <h3><a href="work/kiki.html">TFRi: a tactile and flexible reading interface</a></h3>
-          <p class="meta">Advisor · 2025 · with Tin Tin and KiKi</p>
-          <p>A book-shaped interactive board for children with dyslexia, combining tactile, auditory, and visual feedback. Modular levels run from letter recognition to word and text practice.</p>
-          <p class="x"><a href="work/kiki.html">Read more</a></p>
-        </article>
-
-      </div>
-    </section>
+<h2>Selected work</h2>
+<div class="works"><article class="work"><a class="thumb" href="work/video.html"><img alt="ZhuKai AI Video Agent" loading="lazy" src="zh/cast.png"/></a><h3><a href="work/video.html">ZhuKai AI Video Agent</a></h3><p class="meta">Commercial project · 2026</p><p>Creators brief an agent, revise shots on an infinite canvas and approve the storyboard before the agent generates footage, narration and captions.</p><p class="x"><a href="work/video.html">Read more</a></p></article><article class="work"><a class="thumb" href="work/workbench.html"><img alt="ZhuKai Agent Workspace" loading="lazy" src="zh/flow.png"/></a><h3><a href="work/workbench.html">ZhuKai Agent Workspace</a></h3><p class="meta">Commercial project · 2026</p><p>Teams turn recurring tasks into workflows. Agents share project materials and take on research, writing and synthesis, with people reviewing key decisions.</p><p class="x"><a href="work/workbench.html">Read more</a></p></article><article class="work"><a class="thumb" href="work/geo.html"><img alt="ZhuKai GEO Platform" loading="lazy" src="zh/diagnostic.png"/></a><h3><a href="work/geo.html">ZhuKai GEO Platform</a></h3><p class="meta">Commercial project · 2026</p><p>The platform helps brand teams see how AI systems describe and recommend their products, compare results across platforms, find gaps in their content and track citations after publication.</p><p class="x"><a href="work/geo.html">Read more</a></p></article><article class="work"><a class="thumb" href="work/arduino.html"><img alt="An Arduino learning environment" loading="lazy" src="zh/lesson6.png"/></a><h3><a href="work/arduino.html">An Arduino learning environment</a></h3><p class="meta">Independent project · 2026</p><p>A beginner can hover over a step or a line of code to see the corresponding wiring. The prototype connects an AI-generated plan, illustrated parts and a live circuit diagram.</p><p class="x"><a href="work/arduino.html">Read more</a> · <a href="https://github.com/SuperBxxx/arduino-learning-env">Source</a></p></article><article class="work"><a class="thumb" href="work/vision.html"><img alt="Visions Among Blossoms" loading="lazy" src="zh/thumb14-1.jpg"/></a><h3><a href="work/vision.html">Visions Among Blossoms</a></h3><p class="meta">Advisor · 2025 · Titus, Nathan and Cytheria</p><p>An interactive game for children aged five to eight with cortical visual impairment. Children follow a colour cue on a screen and use a handheld device to find a matching flower, practising object recognition.</p><p class="x"><a href="work/vision.html">Read more</a> · <a href="work/vision.html#award">Certificate</a></p></article><article class="work"><a class="thumb" href="work/kiki.html"><img alt="TFRI: a tactile and flexible reading interface" loading="lazy" src="zh/thumb13-1.jpg"/></a><h3><a href="work/kiki.html">TFRI: a tactile and flexible reading interface</a></h3><p class="meta">Advisor · 2025 · Tin Tin and KiKi</p><p>This modular book for children with dyslexia combines raised letters, touch, sound and light. Children can progress from recognising letters to practising words and passages.</p><p class="x"><a href="work/kiki.html">Read more</a></p></article></div>
+</section>
 
     <section id="experience">
       <h2>Teaching &amp; industry</h2>

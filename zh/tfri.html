@@ -7,7 +7,7 @@ document.querySelectorAll('.mentorProject').forEach(project=>{
  buttons.forEach(button=>button.onclick=()=>{
   buttons.forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
   link.href=button.dataset.full;cover.src=button.querySelector('img').src;
-  cover.alt=project.querySelector('h3').textContent+' '+button.getAttribute('aria-label');
+  cover.alt=project.querySelector('h1').textContent+' '+button.getAttribute('aria-label');
  });
 });
 </script></body></html>

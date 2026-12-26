@@ -12,47 +12,16 @@
 <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2316181d'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='25' fill='%23fff' text-anchor='middle'%3EXL%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
-<script>
-const languageKey='portfolio-language';
-function preferredLanguage(){
-  if (/^#(publications|work|experience)$/.test(location.hash)) return 'en';
-  if (/^#(projects|research|mentoring|about)$/.test(location.hash)) return 'zh';
-  try {
-    const saved=localStorage.getItem(languageKey);
-    if(saved==='en'||saved==='zh') return saved;
-  } catch {}
-  return /^zh(-|$)/i.test(navigator.languages?.[0]||navigator.language||'en')?'zh':'en';
-}
-const language=preferredLanguage();
-function chooseLanguage(next){
-  try{localStorage.setItem(languageKey,next)}catch{}
-  history.replaceState(null,'',location.pathname+location.search);
-  location.reload();
-  return false;
-}
-if(language==='zh'){
-  document.documentElement.lang='zh-CN';
-  document.title='AI 产品与人机交互作品集 · 李贤一';
-  document.querySelector('meta[name=description]').content='李贤一的 AI 产品、用户研究与教学指导作品集';
-  document.querySelector('link[rel=stylesheet]').disabled=true;
-  for(const css of ['style','folio']){
-    const link=document.createElement('link');
-    link.rel='stylesheet'; link.href='zh/'+css+'.css';document.head.append(link);
-  }
-}
-addEventListener('hashchange',()=>{if(location.hash && preferredLanguage()!==language)location.reload()});
-</script>
-<style>html[lang="zh-CN"] body>main.wrap{display:none}</style>
 <style>
 .wrap{position:relative}
-.language-link{position:absolute;right:32px;top:14px;padding:9px 0 9px 14px;font-size:.9rem;font-weight:600}
+
 .side .portrait{width:116px;height:116px;margin-bottom:1.25rem}
 .side .profile-links .scholar{padding:0;background:none;color:var(--accent);gap:.36rem}
 .side .profile-links{gap:.35rem 1.15rem}
 .side .edu{gap:.78rem}
 .side .edu li{gap:.16rem}
 .side .toc{gap:.17rem}
-@media(max-width:600px){.language-link{right:20px;top:12px}.side .portrait{width:104px;height:104px}}
+@media(max-width:600px){.side .portrait{width:104px;height:104px}}
 html[lang="en"] .main > .bio{max-width:none}
 @media(min-width:601px){
   html[lang="en"] .pubs li{align-items:first baseline}
@@ -70,7 +39,6 @@ a.studyTitle:hover{text-decoration:underline}
 </style></head>
 <body>
 <main class="wrap">
-  <a class="language-link" href="./" lang="zh-CN" onclick="return chooseLanguage('zh')">中文</a>
 <div class="layout">
 
   <aside class="side">
@@ -221,15 +189,5 @@ a.studyTitle:hover{text-decoration:underline}
   </div>
 </div>
 </main>
-<template id="chinese-home"><nav><strong><a href="./"><img alt="" src="zh/portrait.jpg"/>Xianyi Li</a></strong><div><a href="./#projects">项目</a><a href="./#research">研究</a><a href="./#about">关于我</a><a href="zh/resume.pdf">简历 ↗</a><a href="./" onclick="return chooseLanguage('en')">EN</a></div></nav>
-<main><header class="intro"><div><h1>李贤一</h1><div class="rolesTitle">AI 产品经理（内容创作方向）<wbr/>与 AI 产品交付工程师</div><p>我在住凯设计并交付 AI 视频创作工具、Agent 工作台和 GEO 优化系统，也在康奈尔大学研究人们如何与 AI 协作。</p></div><svg aria-hidden="true" class="ribbon" viewbox="0 0 380 175"></svg></header>
-<div class="worklist"><section class="feature" id="projects"><div><span class="projectKind">商业项目</span><a class="headline" href="zh/video.html"><h2>住凯 AI 营销视频创作 Agent</h2></a><p>创作者提出营销目标，AI Agent 撰写脚本、编排分镜，在画布上创建节点并绑定素材。团队可以逐镜改稿，确认方案后再生成和剪辑。</p><a class="read" href="zh/video.html">阅读完整案例　→</a></div><figure class="walk"><div class="mat"><div class="screen"><video aria-label="品牌短片创作演示，角色锚定、片段预览、提示词修改和生成权限" controls="" playsinline="" poster="zh/cast.png" preload="metadata" src="zh/canvas-tour.mp4"></video></div></div></figure></section><section class="projectrow workbench"><div><span class="projectKind">商业项目</span><h2><a href="zh/workbench.html">住凯 Agent 工作台</a></h2><p>让团队把反复执行的任务编排成工作流。不同角色的 Agent 共享项目资料，分别完成研究、写作和整理，关键步骤交由业务人员审核。</p><a class="read" href="zh/workbench.html">阅读完整案例　→</a></div><figure><a href="zh/workbench.html"><img alt="新品策划工作流中的并行任务和品牌审核" class="shot" src="zh/flow.png"/></a></figure></section><section class="projectrow geo"><div><span class="projectKind">商业项目</span><h2><a href="zh/geo.html">住凯 GEO 优化系统</a></h2><p>帮助品牌团队了解 AI 如何介绍和推荐品牌，比较各平台的表现，找到需要补充的内容，并跟踪文章发布后的引用情况。</p><a class="read" href="zh/geo.html">阅读完整案例　→</a></div><figure><a href="zh/geo.html"><img alt="AI 诊断大屏与各引擎提及率" class="shot" src="zh/diagnostic.png"/></a></figure></section><section class="projectrow"><div><span class="projectKind">教学项目</span><h2><a href="zh/arduino.html">Arduino 学习环境原型</a></h2><p>它提供了一个可以同时展示接线、步骤和代码的界面，并通过高亮清楚地标出相关部分。这能帮助学生以结构化的思维理解 Arduino 和实体交互，把电路接线、元件与代码作为一个整体来思考，支持有效学习。</p><a class="read" href="zh/arduino.html">阅读完整案例　→</a></div><figure><a href="zh/arduino.png"><img alt="接线、步骤与代码联动" class="shot" src="zh/lesson6.png"/></a></figure></section></div><section id="research"><h2>用户与学术研究</h2><section class="projectrow study"><div><span class="projectKind">图片引导访谈</span><h2><a href="zh/stickers.html">微信表情包与社交关系</a></h2><p>同一张表情包，发给朋友是玩笑，发给长辈却可能被当真。我通过 8 场访谈、280 张图片和 567 段编码材料，梳理出发送者的两层判断：对方能否看懂，以及误解之后要付出多大代价。</p><a class="read" href="zh/stickers.html">阅读研究　→</a></div><figure><a aria-label="微信表情包与社交关系" href="zh/stickers.html"><img alt="表情包选择坐标图：共同语境与误读代价" class="shot" loading="lazy" src="zh/axes.png"/></a></figure></section><section class="projectrow study"><div><span class="projectKind">半结构化访谈</span><h2><a href="zh/reading.html">AI 插图与阅读体验</a></h2><p>11 名网络小说读者讲述了他们如何生成、修改和放弃插图。读者已经想好人物长相时，会挑选符合想象的细节。人物形象尚不清晰时，第一次生成的脸却可能伴随他们读完整本书。</p><a class="read" href="zh/reading.html">阅读研究　→</a></div><figure><a aria-label="AI 插图与阅读体验" href="zh/reading.html"><div class="choiceMap"><b>生成插图</b><em>↓</em><b>对照原文与想象</b><em>↓</em><div><b>接受</b><b>修改</b><b>核对</b><b>放弃</b></div></div></a></figure></section><section class="projectrow study"><div><span class="projectKind">在线对照实验</span><h2><a href="zh/translation.html">在线面试中的实时翻译与转写</a></h2><p>80 名中文母语者参加英文在线访谈。仅开启翻译时，自我效能、沟通清晰度和回应性均分最高。两种字幕同时开启时，清晰度与回应性显著低于仅翻译组。舒适度和工作负荷没有显著差异。</p><a class="read" href="zh/translation.html">阅读研究　→</a></div><figure><a aria-label="在线面试中的实时翻译与转写" href="zh/translation.html"><img alt="Zoom 在线面试中的实时转写和翻译界面" class="shot" loading="lazy" src="zh/zoom.png"/></a></figure></section><section class="projectrow study"><div><span class="projectKind">文本评价实验</span><h2><a href="zh/letters.html">AI 写作与求职信评价</a></h2><p>118 名英语母语学生分别评价四类英文求职信。本人起草后由 AI 润色，与 AI 独立写作的文本质量评分接近，但前者获得了更高的可录用程度评分。</p><a class="read" href="zh/letters.html">阅读研究　→</a></div><figure><a aria-label="AI 写作与求职信评价" href="zh/letters.html"><img alt="四种写作方式的求职信质量评分" class="shot" loading="lazy" src="zh/fig2.png"/></a></figure></section><section class="projectrow study"><div><span class="projectKind">虚拟现实实验</span><h2><a href="zh/avatar.html">虚拟教师的形象与动作</a></h2><p>我将 8 位教师的动作分别映射到 8 个虚拟形象，制作了 64 段视频。191 名参与者的评分显示，单看虚拟形象的性别没有显著差异，结合动作来自哪位教师，才看到了评分的变化。</p><a class="read" href="zh/avatar.html">阅读研究　→</a></div><figure><a aria-label="虚拟教师的形象与动作" href="zh/avatar.html"><img alt="研究使用的八个虚拟教师形象" class="shot" loading="lazy" src="zh/teachers.png"/></a></figure></section></section><section id="mentoring"><h2>精选教学指导项目</h2><p class="mentorRole">斯芬克国际艺术教育 · 交互设计导师</p><div class="mentorGrid"><a href="zh/tfri.html"><img alt="" height="525" loading="lazy" src="zh/thumb13-1.jpg" width="1400"/><h3>TFRI · 多感官阅读训练板 <span>→</span></h3></a><a href="zh/blossoms.html"><img alt="" height="525" loading="lazy" src="zh/thumb14-1.jpg" width="1400"/><h3>Visions Among Blossoms · 花间视界 <span>→</span></h3></a></div></section><section class="about" id="about"><div><small>关于我</small><h2>李贤一</h2><p>康奈尔大学信息科学硕士<br/>传播学与信息科学本科</p><p><a download="李贤一-中文简历.pdf" href="zh/resume.pdf">下载中文简历 ↓</a>　<a href="mailto:lxyicb@outlook.com">邮件联系 ↗</a></p></div><div><h3>住凯大数据 · AI 产品经理（内容创作方向）与 AI 产品交付工程师</h3><p>2026.05 – 2026.11　负责营销视频创作流程设计、企业 Agent 工作台与 GEO 优化系统的实施交付。</p><h3>斯芬克国际艺术教育 · 交互设计导师</h3><p>2025.05 – 2026.02　指导学生开展用户研究、制作原型与测试方案。</p><h3>美国运通 · 项目管理实习生</h3><p>2024.01 – 2024.05　分析信用卡客户反馈，参与制定分类与人工复核规则。</p></div></section></main><footer><strong>李贤一 · 康奈尔大学信息科学硕士</strong><div><a href="mailto:lxyicb@outlook.com">lxyicb@outlook.com</a><a href="https://superbxxx.github.io/#publications">更多研究 ↗</a></div><a class="top" href="#">回到顶部 ↑</a></footer></template>
-<script>
-if(language==='zh'){
-  document.body.replaceChildren(document.getElementById('chinese-home').content);
-  const script=document.createElement('script');script.src='zh/folio.js'; document.body.append(script);
-  if(location.hash) requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
-}else document.getElementById('chinese-home').remove();
-</script>
 </body>
 </html>
